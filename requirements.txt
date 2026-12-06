@@ -1,0 +1,7 @@
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.6
+xgboost>=3.4
+shap>=0.54
+matplotlib>=3.9
+Pillow>=10.0
