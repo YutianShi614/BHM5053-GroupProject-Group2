@@ -1,0 +1,26 @@
+field,purpose,type
+claim_id,unique pseudonymised claim reference,text
+claim_date / claim_month,notification date and 0-23 cohort index used for the temporal splits,date / int
+line_of_business,"motor, property or personal accident",category
+region / urban_region,loss geography and urban flag; monitored as a proxy attribute,category / int
+gender,"policyholder gender; never a model input, fairness monitoring only",category
+age / age_band,"age at notification (age_band is in V1 only, dropped in V2)",int / category
+income_band,modelled income band from the address register (V1 only),category
+policy_tenure_months,months the policy has been in force at the date of loss,float
+policy_limit,sum insured for the covered item,float
+deductible,policy excess applied,float
+estimated_loss,first adjuster estimate of the loss,float
+repair_quotation,invoice or quotation submitted with the claim,float
+paid_amount,settlement made or requested at notification,float
+medical_bills,medical component of an injury claim,float
+prior_claims_5y / _12m / claimant_claims_60d,claimant claim history and claim velocity,int
+damage_type,"bodily injury, vehicle, property, theft or liability",category
+claimed_injury / number_of_vehicles / number_of_witnesses,incident composition,int
+police_report_filed / photos_attached / independent_assessor / loss_adjuster_visit,documentation completeness signals,int
+notification_lag_days,days between incident and notification,int
+claim_hour / weekend_claim / accident_time_of_day,submission timing and incident period,int / category
+incident_distance_km,distance between loss location and risk address,float
+repair_shop_id / repair_shop_claim_velocity,workshop identity and its trailing claim concentration (network proxy),text / float
+duplicates_similarity,similarity of this file to another open claim of the same party,float
+channel,"online portal, agent, call centre or repair-shop direct",category
+is_fraud / fraud_scheme / invisible_fraud,"SIU outcome label, scheme type, label-reliability flag (never model inputs)",int / category

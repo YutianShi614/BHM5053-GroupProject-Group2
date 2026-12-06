@@ -1,0 +1,290 @@
+{
+  "threshold_choices": [
+    {
+      "threshold": 0.2,
+      "alert_rate": 0.0606,
+      "precision": 0.664,
+      "recall": 0.57,
+      "fraud_caught": 305,
+      "false_alarms": 154,
+      "net_value": 11268040.0
+    },
+    {
+      "threshold": 0.3,
+      "alert_rate": 0.0475,
+      "precision": 0.781,
+      "recall": 0.525,
+      "fraud_caught": 281,
+      "false_alarms": 79,
+      "net_value": 9766223.0
+    },
+    {
+      "threshold": 0.5,
+      "alert_rate": 0.0368,
+      "precision": 0.907,
+      "recall": 0.473,
+      "fraud_caught": 253,
+      "false_alarms": 26,
+      "net_value": 8080029.0
+    },
+    {
+      "threshold": 0.7,
+      "alert_rate": 0.0307,
+      "precision": 0.966,
+      "recall": 0.421,
+      "fraud_caught": 225,
+      "false_alarms": 8,
+      "net_value": 6722108.0
+    },
+    {
+      "threshold": 0.9,
+      "alert_rate": 0.0239,
+      "precision": 0.994,
+      "recall": 0.336,
+      "fraud_caught": 180,
+      "false_alarms": 1,
+      "net_value": 5255161.0
+    }
+  ],
+  "meta": {
+    "n_claims": 30000,
+    "n_train": 22420,
+    "n_test": 7580,
+    "fraud_rate": 0.07223333333333333,
+    "test_fraud_rate": 0.07058047493403694,
+    "n_features_used": 29,
+    "models": [
+      "Logistic Regression",
+      "Random Forest",
+      "XGBoost"
+    ],
+    "split": "by claim month: cohorts 1-18 for training, 19-24 held out for testing",
+    "seed": 20261201,
+    "assumptions": {
+      "recovery_rate": 0.7,
+      "cost_per_review": 2000
+    },
+    "excluded_from_features": [
+      "gender",
+      "age",
+      "age_band",
+      "region",
+      "income_band"
+    ]
+  },
+  "metrics": [
+    {
+      "model": "Logistic Regression",
+      "cv_f1_mean": 0.41,
+      "cv_f1_std": 0.013,
+      "accuracy": 0.884,
+      "precision": 0.327,
+      "recall": 0.602,
+      "f1": 0.424,
+      "roc_auc": 0.781,
+      "pr_auc": 0.529,
+      "tn": 6382,
+      "fp": 663,
+      "fn": 213,
+      "tp": 322,
+      "alert_rate": 0.1299
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1_mean": 0.529,
+      "cv_f1_std": 0.016,
+      "accuracy": 0.927,
+      "precision": 0.485,
+      "recall": 0.6,
+      "f1": 0.536,
+      "roc_auc": 0.812,
+      "pr_auc": 0.588,
+      "tn": 6704,
+      "fp": 341,
+      "fn": 214,
+      "tp": 321,
+      "alert_rate": 0.0873
+    },
+    {
+      "model": "XGBoost",
+      "cv_f1_mean": 0.6,
+      "cv_f1_std": 0.046,
+      "accuracy": 0.959,
+      "precision": 0.907,
+      "recall": 0.473,
+      "f1": 0.622,
+      "roc_auc": 0.815,
+      "pr_auc": 0.634,
+      "tn": 7019,
+      "fp": 26,
+      "fn": 282,
+      "tp": 253,
+      "alert_rate": 0.0368
+    },
+    {
+      "model": "Rule engine (today)",
+      "cv_f1_mean": null,
+      "cv_f1_std": null,
+      "accuracy": 0.916,
+      "precision": 0.339,
+      "recall": 0.196,
+      "f1": 0.249,
+      "roc_auc": 0.584,
+      "pr_auc": 0.123,
+      "tn": 6840,
+      "fp": 205,
+      "fn": 430,
+      "tp": 105,
+      "alert_rate": 0.0409
+    }
+  ],
+  "primary_model": "XGBoost",
+  "economics": {
+    "XGBoost": {
+      "fraud_caught": 253,
+      "false_alarms": 26,
+      "reviewed": 279,
+      "value_recovered": 8638029.0,
+      "review_cost": 558000.0,
+      "net_value": 8080029.0,
+      "fraud_gross_loss": 31248015.0
+    },
+    "Rule engine (today)": {
+      "fraud_caught": 105,
+      "false_alarms": 205,
+      "reviewed": 310,
+      "value_recovered": 3755185.0,
+      "review_cost": 620000.0,
+      "net_value": 3135185.0,
+      "fraud_gross_loss": 31248015.0
+    }
+  },
+  "fairness": [
+    {
+      "attribute": "gender",
+      "group": "F",
+      "n_claims": 3676,
+      "fraud_rate": 0.0669,
+      "flag_rate": 0.0351,
+      "false_positive_rate": 0.0035,
+      "catch_rate": 0.4756
+    },
+    {
+      "attribute": "gender",
+      "group": "M",
+      "n_claims": 3904,
+      "fraud_rate": 0.074,
+      "flag_rate": 0.0384,
+      "false_positive_rate": 0.0039,
+      "catch_rate": 0.4706
+    },
+    {
+      "attribute": "age_band",
+      "group": "18_25",
+      "n_claims": 770,
+      "fraud_rate": 0.0701,
+      "flag_rate": 0.0416,
+      "false_positive_rate": 0.0014,
+      "catch_rate": 0.5741
+    },
+    {
+      "attribute": "age_band",
+      "group": "26_40",
+      "n_claims": 2043,
+      "fraud_rate": 0.0671,
+      "flag_rate": 0.0318,
+      "false_positive_rate": 0.0021,
+      "catch_rate": 0.4453
+    },
+    {
+      "attribute": "age_band",
+      "group": "41_55",
+      "n_claims": 2720,
+      "fraud_rate": 0.0665,
+      "flag_rate": 0.0364,
+      "false_positive_rate": 0.0059,
+      "catch_rate": 0.4641
+    },
+    {
+      "attribute": "age_band",
+      "group": "56_70",
+      "n_claims": 1602,
+      "fraud_rate": 0.0774,
+      "flag_rate": 0.0356,
+      "false_positive_rate": 0.002,
+      "catch_rate": 0.4355
+    },
+    {
+      "attribute": "age_band",
+      "group": "71_plus",
+      "n_claims": 445,
+      "fraud_rate": 0.0876,
+      "flag_rate": 0.0584,
+      "false_positive_rate": 0.0074,
+      "catch_rate": 0.5897
+    },
+    {
+      "attribute": "region",
+      "group": "HK_Island",
+      "n_claims": 2074,
+      "fraud_rate": 0.0743,
+      "flag_rate": 0.0376,
+      "false_positive_rate": 0.0047,
+      "catch_rate": 0.4481
+    },
+    {
+      "attribute": "region",
+      "group": "Kowloon",
+      "n_claims": 1111,
+      "fraud_rate": 0.0612,
+      "flag_rate": 0.0315,
+      "false_positive_rate": 0.0058,
+      "catch_rate": 0.4265
+    },
+    {
+      "attribute": "region",
+      "group": "New_Territories",
+      "n_claims": 2524,
+      "fraud_rate": 0.0765,
+      "flag_rate": 0.038,
+      "false_positive_rate": 0.003,
+      "catch_rate": 0.4611
+    },
+    {
+      "attribute": "region",
+      "group": "Rural_Outlying",
+      "n_claims": 1871,
+      "fraud_rate": 0.0641,
+      "flag_rate": 0.0374,
+      "false_positive_rate": 0.0023,
+      "catch_rate": 0.55
+    }
+  ],
+  "shap_top": {
+    "paid_to_quotation": 0.448,
+    "paid_to_estimate": 0.224,
+    "medical_bills": 0.22,
+    "duplicates_similarity": 0.2,
+    "notification_lag_days": 0.187,
+    "policy_tenure_months": 0.184,
+    "number_of_vehicles": 0.144,
+    "amount_to_limit": 0.127,
+    "repair_quotation": 0.105,
+    "repair_shop_claim_velocity": 0.1
+  },
+  "example_case": {
+    "claim_id": "C0010181",
+    "score": 0.999,
+    "paid": 9489.0,
+    "scheme": "staged_accident",
+    "top_features": [
+      "paid_to_quotation",
+      "paid_to_estimate",
+      "medical_bills",
+      "duplicates_similarity"
+    ]
+  },
+  "fraud_value_test": 31248015.0,
+  "avg_fraud_claim_value": 58408.0,
+  "avg_legit_claim_value": 52780.0
+}
